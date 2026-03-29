@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>FitBMI Pro - Smart BMI Calculator</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f6f9;
+}
+
+header{
+background:#1f4e79;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+nav{
+background:#333;
+padding:12px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#00d9ff;
+}
+
+.container{
+width:90%;
+margin:auto;
+padding:20px;
+}
+
+.box{
+background:white;
+padding:25px;
+margin-top:25px;
+border-radius:8px;
+box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#1f4e79;
+}
+
+input,select{
+padding:8px;
+margin:5px;
+}
+
+button{
+padding:10px 20px;
+background:#1f4e79;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#163a5c;
+}
+
+.result{
+margin-top:20px;
+padding:15px;
+background:#e8f3ff;
+border-left:5px solid #1f4e79;
+font-size:18px;
+}
+
+table{
+border-collapse:collapse;
+width:100%;
+margin-top:20px;
+}
+
+table,th,td{
+border:1px solid #ccc;
+}
+
+th{
+background:#1f4e79;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+text-align:center;
+}
+
+ul{
+line-height:1.8;
+}
+
+a{
+color:#1f4e79;
+font-weight:bold;
+text-decoration:none;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
+footer{
+background:#1f4e79;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:40px;
+}
+
+</style>
+
+<script>
+
+function calculateBMI(){
+
+var age=document.getElementById("age").value;
+var gender=document.getElementById("gender").value;
+
+var weight=document.getElementById("weight").value;
+var weightUnit=document.getElementById("weightUnit").value;
+
+var height=document.getElementById("height").value;
+var heightUnit=document.getElementById("heightUnit").value;
+
+/* convert weight */
+
+if(weightUnit=="lb")
+weight=weight*0.453592;
+
+if(weightUnit=="g")
+weight=weight/1000;
+
+/* convert height */
+
+if(heightUnit=="cm")
+height=height/100;
+
+if(heightUnit=="ft")
+height=height*0.3048;
+
+if(heightUnit=="in")
+height=height*0.0254;
+
+/* BMI */
+
+var bmi=weight/(height*height);
+
+var status="";
+var message="";
+
+/* healthy weight range */
+
+var minWeight=18.5*(height*height);
+var maxWeight=24.9*(height*height);
+
+if(bmi<18.5){
+
+status="Underweight";
+
+var gain=(minWeight-weight).toFixed(1);
+
+message="You should gain approximately "+gain+" kg to reach the normal BMI range.";
+
+}
+
+else if(bmi<=24.9){
+
+status="Normal Weight";
+
+message="Great! Your BMI is within the healthy range. Maintain your current lifestyle.";
+
+}
+
+else if(bmi<=29.9){
+
+status="Overweight";
+
+var lose=(weight-maxWeight).toFixed(1);
+
+message="You should lose approximately "+lose+" kg to reach the normal BMI range.";
+
+}
+
+else{
+
+status="Obese";
+
+var lose=(weight-maxWeight).toFixed(1);
+
+message="Health risk detected. You should lose approximately "+lose+" kg.";
+
+}
+
+document.getElementById("result").innerHTML=
+
+"<b>Your BMI:</b> "+bmi.toFixed(2)+"<br>"+
+"<b>Status:</b> "+status+"<br><br>"+message;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>FitBMI Pro</h1>
+<p>Smart Body Mass Index & Health Recommendation Tool</p>
+
+</header>
+
+<nav>
+
+<a href="#calculator">Calculator</a>
+<a href="#table">BMI Table</a>
+<a href="#tips">Health Tips</a>
+<a href="#resources">Health Resources</a>
+<a href="#about">About</a>
+
+</nav>
+
+<div class="container">
+
+<div class="box" id="calculator">
+
+<h2>BMI Calculator</h2>
+
+<label>Age</label>
+<input type="number" id="age">
+
+<label>Gender</label>
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<br><br>
+
+<label>Weight</label>
+<input type="number" id="weight">
+
+<select id="weightUnit">
+<option value="kg">Kilograms (kg)</option>
+<option value="lb">Pounds (lb)</option>
+<option value="g">Grams (g)</option>
+</select>
+
+<br>
+
+<label>Height</label>
+<input type="number" id="height">
+
+<select id="heightUnit">
+<option value="cm">Centimeters (cm)</option>
+<option value="m">Meters (m)</option>
+<option value="ft">Feet (ft)</option>
+<option value="in">Inches (in)</option>
+</select>
+
+<br><br>
+
+<button onclick="calculateBMI()">Calculate BMI</button>
+
+<div id="result" class="result"></div>
+
+</div>
+
+
+<div class="box" id="table">
+
+<h2>BMI Classification Table</h2>
+
+<table>
+
+<tr>
+<th>BMI</th>
+<th>Category</th>
+<th>Health Risk</th>
+</tr>
+
+<tr>
+<td>Below 18.5</td>
+<td>Underweight</td>
+<td>Nutritional deficiency risk</td>
+</tr>
+
+<tr>
+<td>18.5 – 24.9</td>
+<td>Normal Weight</td>
+<td>Low risk</td>
+</tr>
+
+<tr>
+<td>25 – 29.9</td>
+<td>Overweight</td>
+<td>Moderate risk</td>
+</tr>
+
+<tr>
+<td>30 – 34.9</td>
+<td>Obese Class I</td>
+<td>High risk</td>
+</tr>
+
+<tr>
+<td>35 – 39.9</td>
+<td>Obese Class II</td>
+<td>Very high risk</td>
+</tr>
+
+<tr>
+<td>40+</td>
+<td>Severe Obesity</td>
+<td>Extremely high risk</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<div class="box" id="tips">
+
+<h2>Health Tips</h2>
+
+<ul>
+
+<li>Exercise at least 30 minutes daily</li>
+
+<li>Eat balanced meals with vegetables and protein</li>
+
+<li>Drink enough water every day</li>
+
+<li>Avoid excessive junk food</li>
+
+<li>Maintain proper sleep schedule</li>
+
+</ul>
+
+</div>
+
+
+<div class="box" id="resources">
+
+<h2>What You Can Do to Improve Your Health</h2>
+
+<ul>
+
+<li><a href="https://www.nhlbi.nih.gov/health/overweight-and-obesity/management" target="_blank">
+Maintain a healthy weight
+</a></li>
+
+<li><a href="https://nhlbi.nih.gov/health/dash-eating-plan" target="_blank">
+Eat a heart-healthy diet
+</a></li>
+
+<li><a href="https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes" target="_blank">
+Prepare healthy recipes
+</a></li>
+
+<li><a href="https://www.nhlbi.nih.gov/health/heart-healthy-living/physical-activity" target="_blank">
+Increase physical activity
+</a></li>
+
+</ul>
+
+
+<h2>Understanding Your Health Data</h2>
+
+<ul>
+
+<li><a href="https://www.nhlbi.nih.gov/health/overweight-and-obesity" target="_blank">
+What does it mean to be overweight or obese?
+</a></li>
+
+<li><a href="https://www.nhlbi.nih.gov/health/heart-healthy-living/blood-pressure" target="_blank">
+Know and control your heart health numbers
+</a></li>
+
+</ul>
+
+
+<h2>Additional Help or Support</h2>
+
+<ul>
+
+<li><a href="https://www.nimh.nih.gov/health/publications/eating-disorders" target="_blank">
+Find information and resources about eating disorders
+</a></li>
+
+</ul>
+
+</div>
+
+
+<div class="box" id="about">
+
+<h2>About This Project</h2>
+
+<p>
+
+FitBMI Pro is a web-based health application that calculates Body Mass Index
+and provides personalized weight recommendations. It allows users to enter
+height and weight in different measurement systems and receive instant health feedback.
+
+</p>
+
+<h3>Technologies Used</h3>
+
+<ul>
+
+<li>HTML – Structure of the web page</li>
+
+<li>CSS – Styling and layout design</li>
+
+<li>JavaScript – BMI calculation and dynamic result generation</li>
+
+</ul>
+
+<p>
+
+This project demonstrates how simple frontend technologies can be used to
+create useful health analysis tools.
+
+</p>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>FitBMI Pro | Frontend Web Development Mini Project</p>
+
+</footer>
+
+</body>
+</html>
